@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Star Date — Horoscope by Birth Date</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:#0b0b12;color:#f5f2ff;min-height:100vh;display:grid;place-items:center;padding:24px}
+.card{max-width:560px;width:100%;background:#171724;border:1px solid #2c2c40;border-radius:24px;padding:32px;box-shadow:0 20px 60px #0008}
+h1{margin:0 0 8px;font-size:40px}p{color:#c9c4dd;line-height:1.6}
+label{display:block;margin:22px 0 8px;font-weight:600}input,button{width:100%;padding:14px 16px;border-radius:14px;font-size:16px}
+input{background:#0f0f18;color:#fff;border:1px solid #3a3a55}button{margin-top:14px;border:0;background:#8b5cf6;color:white;font-weight:700;cursor:pointer}
+#result{margin-top:24px;background:#10101a;border:1px solid #2c2c40;border-radius:18px;padding:20px;display:none}
+.sign{font-size:30px;font-weight:800}.small{font-size:14px;color:#aaa4c4}footer{margin-top:22px;font-size:13px;color:#8f8aa8}
+</style></head><body><main class="card">
+<h1>✦ Star Date</h1><p>Enter your date of birth and get your zodiac sign with a short daily horoscope reading.</p>
+<label for="dob">Date of birth</label><input id="dob" type="date">
+<button onclick="readHoroscope()">Read my horoscope</button>
+<section id="result" aria-live="polite"></section>
+<footer>For entertainment only. Built as a simple student web project.</footer>
+</main>
+<script>
+const signs=[
+["Capricorn","♑","Dec 22 – Jan 19","Steady, ambitious, and quietly unstoppable."],
+["Aquarius","♒","Jan 20 – Feb 18","Original, independent, and ahead of the room."],
+["Pisces","♓","Feb 19 – Mar 20","Intuitive, kind, and deeply imaginative."],
+["Aries","♈","Mar 21 – Apr 19","Bold, direct, and first to move."],
+["Taurus","♉","Apr 20 – May 20","Calm, loyal, and built for comfort."],
+["Gemini","♊","May 21 – Jun 20","Curious, quick, and impossible to bore."],
+["Cancer","♋","Jun 21 – Jul 22","Protective, emotional, and home-hearted."],
+["Leo","♌","Jul 23 – Aug 22","Warm, confident, and naturally noticed."],
+["Virgo","♍","Aug 23 – Sep 22","Precise, helpful, and quietly brilliant."],
+["Libra","♎","Sep 23 – Oct 22","Graceful, fair, and drawn to beauty."],
+["Scorpio","♏","Oct 23 – Nov 21","Intense, private, and all-or-nothing."],
+["Sagittarius","♐","Nov 22 – Dec 21","Honest, restless, and always exploring."]];
+const cuts=[19,18,20,19,20,20,22,22,22,22,21,21];
+const readings=["A small decision today clears a bigger path tomorrow.","Say less, observe more — the answer is already near.","Money improves when you stop rushing the plan.","Someone notices your effort more than they say.","Rest is not delay; it is part of the win.","A message you avoided becomes easier today.","Your mood sets the room. Choose it on purpose."];
+function readHoroscope(){
+ const v=document.getElementById('dob').value; if(!v){alert('Please choose your date of birth');return}
+ const d=new Date(v+'T00:00:00'), m=d.getMonth(), day=d.getDate();
+ const idx=day<=cuts[m]?m:(m+1)%12; const s=signs[idx];
+ const seed=Math.floor(Date.now()/86400000)+idx;
+ const r=document.getElementById('result'); r.style.display='block';
+ r.innerHTML=`<div class="sign">${s[1]} ${s[0]}</div><p class="small">${s[2]}</p><p>${s[3]}</p><p><strong>Today:</strong> ${readings[seed%readings.length]}</p><p class="small">Lucky number: ${(seed%9)+1} · Lucky colour: ${["black","violet","silver","deep red","midnight blue"][seed%5]}</p>`;
+}
+</script></body></html>
