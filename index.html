@@ -1,43 +1,65 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Star Date — Horoscope by Birth Date</title>
+<title>STAR DATE — The Stars Are Watching</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:#0b0b12;color:#f5f2ff;min-height:100vh;display:grid;place-items:center;padding:24px}
-.card{max-width:560px;width:100%;background:#171724;border:1px solid #2c2c40;border-radius:24px;padding:32px;box-shadow:0 20px 60px #0008}
-h1{margin:0 0 8px;font-size:40px}p{color:#c9c4dd;line-height:1.6}
-label{display:block;margin:22px 0 8px;font-weight:600}input,button{width:100%;padding:14px 16px;border-radius:14px;font-size:16px}
-input{background:#0f0f18;color:#fff;border:1px solid #3a3a55}button{margin-top:14px;border:0;background:#8b5cf6;color:white;font-weight:700;cursor:pointer}
-#result{margin-top:24px;background:#10101a;border:1px solid #2c2c40;border-radius:18px;padding:20px;display:none}
-.sign{font-size:30px;font-weight:800}.small{font-size:14px;color:#aaa4c4}footer{margin-top:22px;font-size:13px;color:#8f8aa8}
-</style></head><body><main class="card">
-<h1>✦ Star Date</h1><p>Enter your date of birth and get your zodiac sign with a short daily horoscope reading.</p>
-<label for="dob">Date of birth</label><input id="dob" type="date">
-<button onclick="readHoroscope()">Read my horoscope</button>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;overflow-x:hidden;background:radial-gradient(circle at 50% -10%,#4b0714 0,#16040a 38%,#030207 75%);color:#f7eef2;font-family:Georgia,'Times New Roman',serif;display:grid;place-items:center;padding:28px 16px;perspective:1200px}
+body:before{content:"";position:fixed;inset:0;background-image:radial-gradient(#fff 1px,transparent 1.5px),radial-gradient(#ffb3c1 1px,transparent 1.5px);background-size:90px 90px,140px 140px;background-position:0 0,40px 60px;opacity:.55;animation:twinkle 3s infinite alternate;pointer-events:none}
+@keyframes twinkle{from{opacity:.25}to{opacity:.75}}
+.moon{position:fixed;width:230px;height:230px;border-radius:50%;top:-70px;right:-50px;background:radial-gradient(circle at 35% 35%,#ffccd5,#c9184a 45%,#590d22 78%);box-shadow:0 0 90px #ff003c88,0 0 180px #ff003c44;animation:pulse 5s infinite}
+@keyframes pulse{50%{transform:scale(1.05)}}
+.card{position:relative;width:min(680px,100%);padding:38px 30px;border:1px solid #ff4d6d66;border-radius:28px;background:linear-gradient(145deg,#1b0712ee,#07030bee);box-shadow:0 35px 90px #000,0 0 55px #ff003c33,inset 0 1px #ffffff22;transform-style:preserve-3d;transition:transform .25s}
+.eyebrow{letter-spacing:.35em;text-transform:uppercase;color:#ff8fa3;font:700 12px system-ui;text-align:center}
+h1{text-align:center;font-size:clamp(44px,10vw,76px);margin:10px 0 4px;letter-spacing:.08em;text-shadow:0 0 25px #ff003c}
+.sub{text-align:center;color:#d8c7ce;line-height:1.7}
+.wheel{width:190px;height:190px;margin:26px auto;border-radius:50%;display:grid;place-items:center;font-size:22px;letter-spacing:8px;color:#ffd6dd;background:radial-gradient(circle,#2b0a16 0 38%,transparent 39%),conic-gradient(from 0deg,#590d22,#a4133c,#590d22,#800f2f,#590d22);border:2px solid #ff4d6d88;box-shadow:0 0 45px #ff003c55,inset 0 0 35px #000;animation:spin 28s linear infinite}
+.wheel span{animation:spinback 28s linear infinite;text-align:center;line-height:1.5}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes spinback{to{transform:rotate(-360deg)}}
+label{display:block;font:700 14px system-ui;margin:20px 0 8px;color:#ffd6dd}
+input,button{width:100%;padding:16px;border-radius:15px;font-size:17px}
+input{background:#0d050b;color:white;border:1px solid #ff4d6d77;color-scheme:dark}
+button{margin-top:14px;border:0;background:linear-gradient(135deg,#ff003c,#800f2f);color:white;font-weight:800;letter-spacing:.06em;cursor:pointer;box-shadow:0 12px 35px #ff003c44}
+button:active{transform:scale(.98)}
+#result{display:none;margin-top:26px;padding:24px;border-radius:20px;background:#0a0308cc;border:1px solid #ff4d6d55;box-shadow:inset 0 0 35px #ff003c18}
+.sign{font-size:38px;font-weight:800;text-shadow:0 0 18px #ff003c}.dates{color:#ff8fa3;font:700 13px system-ui;letter-spacing:.12em}
+h2{color:#ffccd5;margin:22px 0 6px;font-size:20px}p{line-height:1.75;color:#eadde2}.warn{border-left:3px solid #ff003c;padding-left:14px}
+.meta{display:flex;gap:10px;flex-wrap:wrap}.meta span{background:#2b0a16;border:1px solid #ff4d6d44;padding:8px 12px;border-radius:999px;font:600 13px system-ui}
+footer{text-align:center;color:#9b8790;font:12px system-ui;margin-top:24px}
+</style></head><body><div class="moon"></div>
+<main class="card" id="card">
+<div class="eyebrow">After midnight, the stars speak</div><h1>STAR DATE</h1>
+<p class="sub">Enter your date of birth. Your sign will reveal its gift, its shadow, and the trouble written around it.</p>
+<div class="wheel"><span>♈ ♉ ♊<br>♋ ♌ ♍<br>♎ ♏ ♐<br>♑ ♒ ♓</span></div>
+<label for="dob">Your date of birth</label><input id="dob" type="date">
+<button onclick="readHoroscope()">REVEAL MY FATE</button>
 <section id="result" aria-live="polite"></section>
-<footer>For entertainment only. Built as a simple student web project.</footer>
-</main>
+<footer>For entertainment only · A student web project</footer></main>
 <script>
+const card=document.getElementById('card');
+card.addEventListener('pointermove',e=>{const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;card.style.transform=`rotateY(${x*7}deg) rotateX(${-y*7}deg)`});
+card.addEventListener('pointerleave',()=>card.style.transform='');
 const signs=[
-["Capricorn","♑","Dec 22 – Jan 19","Steady, ambitious, and quietly unstoppable."],
-["Aquarius","♒","Jan 20 – Feb 18","Original, independent, and ahead of the room."],
-["Pisces","♓","Feb 19 – Mar 20","Intuitive, kind, and deeply imaginative."],
-["Aries","♈","Mar 21 – Apr 19","Bold, direct, and first to move."],
-["Taurus","♉","Apr 20 – May 20","Calm, loyal, and built for comfort."],
-["Gemini","♊","May 21 – Jun 20","Curious, quick, and impossible to bore."],
-["Cancer","♋","Jun 21 – Jul 22","Protective, emotional, and home-hearted."],
-["Leo","♌","Jul 23 – Aug 22","Warm, confident, and naturally noticed."],
-["Virgo","♍","Aug 23 – Sep 22","Precise, helpful, and quietly brilliant."],
-["Libra","♎","Sep 23 – Oct 22","Graceful, fair, and drawn to beauty."],
-["Scorpio","♏","Oct 23 – Nov 21","Intense, private, and all-or-nothing."],
-["Sagittarius","♐","Nov 22 – Dec 21","Honest, restless, and always exploring."]];
+["Capricorn","♑","Dec 22 – Jan 19","You climb in silence while everyone underestimates you.","Work swallows your rest. Pride stops you asking for help, and loneliness grows behind success.","Guard your sleep. One unfinished task will not bury you."],
+["Aquarius","♒","Jan 20 – Feb 18","You see the future before the room understands the present.","People call you distant. Your mind races at night, and belonging feels impossible.","Find one person who can hear the strange thoughts without shrinking them."],
+["Pisces","♓","Feb 19 – Mar 20","You feel what others hide, even when they smile.","Other people's pain enters you. Dreams blur into fear, and escape becomes tempting.","Close the door gently. Not every drowning person is yours to save."],
+["Aries","♈","Mar 21 – Apr 19","Fire moves first and apologises later.","Anger burns bridges. Impatience turns small delays into battles and injuries.","Wait one breath before the strike. Your power survives the pause."],
+["Taurus","♉","Apr 20 – May 20","You are the ground others stand on.","Stubbornness traps you in places that stopped feeding you. Comfort becomes a cage.","Loosen one grip. Change is not always loss."],
+["Gemini","♊","May 21 – Jun 20","Two voices live in you, both hungry for answers.","Restlessness scatters your focus. Words spoken too fast return as misunderstandings.","Finish one thing before chasing the next bright door."],
+["Cancer","♋","Jun 21 – Jul 22","Your heart remembers every room it has loved.","Old wounds reopen through family and home. You protect others while neglecting yourself.","Let someone protect you without earning it first."],
+["Leo","♌","Jul 23 – Aug 22","You were not made to be invisible.","Pride hides hurt. Attention from the wrong people can cost your peace and money.","Choose applause that does not demand your soul."],
+["Virgo","♍","Aug 23 – Sep 22","You notice the crack before the wall falls.","Perfection becomes punishment. Anxiety lives in your stomach and steals your sleep.","Done and alive is better than perfect and exhausted."],
+["Libra","♎","Sep 23 – Oct 22","Beauty follows you, but balance does not come free.","You please everyone until resentment grows. Indecision lets others choose your life.","A clear no is also harmony."],
+["Scorpio","♏","Oct 23 – Nov 21","You love, hate, and remember at full depth.","Jealousy and secrecy poison trust. You may destroy a bond before it can hurt you.","Say the fear before it becomes revenge."],
+["Sagittarius","♐","Nov 22 – Dec 21","The road calls your name louder than home.","Blunt truth wounds people. Restlessness makes promises hard to keep.","Freedom lasts longer when your word can be trusted."]];
 const cuts=[19,18,20,19,20,20,22,22,22,22,21,21];
-const readings=["A small decision today clears a bigger path tomorrow.","Say less, observe more — the answer is already near.","Money improves when you stop rushing the plan.","Someone notices your effort more than they say.","Rest is not delay; it is part of the win.","A message you avoided becomes easier today.","Your mood sets the room. Choose it on purpose."];
+const omens=["A door you fear opening is already unlocked.","Someone is watching your silence and misunderstanding it.","Do not answer the message written in anger.","A small loss protects you from a larger one.","The night gives back what the day tried to steal.","Your name is spoken kindly in a room you cannot see.","What repeats is asking to be ended, not endured."];
 function readHoroscope(){
- const v=document.getElementById('dob').value; if(!v){alert('Please choose your date of birth');return}
- const d=new Date(v+'T00:00:00'), m=d.getMonth(), day=d.getDate();
- const idx=day<=cuts[m]?m:(m+1)%12; const s=signs[idx];
- const seed=Math.floor(Date.now()/86400000)+idx;
- const r=document.getElementById('result'); r.style.display='block';
- r.innerHTML=`<div class="sign">${s[1]} ${s[0]}</div><p class="small">${s[2]}</p><p>${s[3]}</p><p><strong>Today:</strong> ${readings[seed%readings.length]}</p><p class="small">Lucky number: ${(seed%9)+1} · Lucky colour: ${["black","violet","silver","deep red","midnight blue"][seed%5]}</p>`;
+ const v=document.getElementById('dob').value;if(!v){alert('Choose your date of birth first');return}
+ const d=new Date(v+'T00:00:00'),m=d.getMonth(),day=d.getDate(),idx=day<=cuts[m]?m:(m+1)%12,s=signs[idx];
+ const seed=Math.floor(Date.now()/86400000)+idx*3,r=document.getElementById('result');r.style.display='block';
+ r.innerHTML=`<div class="sign">${s[1]} ${s[0]}</div><div class="dates">${s[2]}</div>
+ <h2>The Gift</h2><p>${s[3]}</p><h2>The Shadow</h2><p class="warn">${s[4]}</p>
+ <h2>How to Survive It</h2><p>${s[5]}</p><h2>Tonight's Omen</h2><p>${omens[seed%omens.length]}</p>
+ <div class="meta"><span>Lucky number ${(seed%9)+1}</span><span>Colour: ${["blood red","black","silver","violet","midnight blue"][seed%5]}</span><span>Power hour: ${seed%12+1} ${seed%2?'AM':'PM'}</span></div>`;
+ r.scrollIntoView({behavior:'smooth',block:'nearest'});
 }
 </script></body></html>
